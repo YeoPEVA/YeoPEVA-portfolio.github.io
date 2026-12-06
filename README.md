@@ -27,7 +27,7 @@
 
 ## 0. GitHub Pages 배포
 
-배포 저장소: `YeoPEVA/YeoPEVA-portfolio.github.io` (비공개) → **https://info.yeopeva.me**
+배포 저장소: `YeoPEVA/YeoPEVA-portfolio.github.io` (공개, 2026.11.16부터) → **https://info.yeopeva.me**
 
 | 파일 | 역할 |
 |---|---|
@@ -63,15 +63,15 @@ cd site && git ls-files | grep -vE '\.(html|jpg|jpeg|png|svg|css|js|pdf|txt|xml)
 # 위 목록이 전부 공개된다고 보고, 공개해도 되는 내용인지 검토
 ```
 
-### 비공개 저장소 + Pages (확인 결과)
+### 저장소 공개 여부와 Pages (확인 결과)
 
 | 항목 | 결과 |
 |---|---|
-| 비공개 저장소에서 Pages 빌드 | **가능** — 개인 계정은 GitHub Pro 이상에서 지원 (Free는 공개 저장소만) |
-| 게시된 사이트의 공개 여부 | **공개됨** — 저장소가 비공개여도 사이트는 누구나 볼 수 있음 |
+| 비공개 저장소에서 Pages 빌드 | 개인 계정은 GitHub Pro 이상에서만 가능 (Free는 공개 저장소만). 2026.11 Pro 해지 뒤 빌드가 멈춰 저장소를 **공개로 전환**했습니다 |
+| 게시된 사이트의 공개 여부 | **공개됨** — 저장소 공개 여부와 무관하게 사이트는 누구나 볼 수 있음 |
 | 사이트에 접근 제어 걸기 | **불가** — 비공개 게시(private publishing)는 Enterprise Cloud 조직 전용 |
 
-> **저장소를 비공개로 두는 것은 커밋 이력·원본 파일을 감추는 효과뿐입니다.**
+> **저장소가 공개이므로 커밋 이력과 지운 파일의 옛 버전도 누구나 볼 수 있습니다.**
 > `assets/reports/`의 증빙 이미지 71장은 URL만 알면 누구나 열 수 있습니다.
 > 따라서 위 "증빙 자료 취급 원칙"은 저장소 공개 여부와 무관하게 항상 적용됩니다.
 
@@ -1223,7 +1223,7 @@ EOF
 
 ### 푸시하기 전 (필수)
 
-> 저장소는 비공개지만 **사이트는 공개**이고, 커밋 이력은 지워도 남습니다. 마스킹 전 이미지를 한 번
+> 저장소와 **사이트 모두 공개**이고, 커밋 이력은 지워도 남습니다. 마스킹 전 이미지를 한 번
 > 커밋하면 나중에 덮어써도 옛 blob 이 남아 꺼낼 수 있습니다.
 > **증빙은 마스킹을 끝낸 뒤에만 커밋하세요.** 이미 커밋했다면 파일을 고치는 것만으로는
 > 부족하고 이력을 다시 써야 합니다(`git checkout --orphan` → 단일 커밋 → `gc --prune=now`).
@@ -1258,7 +1258,8 @@ for f in sorted(glob.glob('assets/resume/*.pdf')):
     t=' '.join(p.get_text() for p in pymupdf.open(f)).replace(' ','')
     import os, re
     b=os.environ.get('BIRTH_PLAIN','')   # 예: export BIRTH_PLAIN=YYYYMMDD
-    print(f, '휴대폰', '8652' in t, '/ 생년월일', bool(b) and b in t)
+    m=os.environ.get('PHONE_MID','')     # 예: export PHONE_MID=NNNN (휴대폰 가운데 4자리)
+    print(f, '휴대폰', bool(m) and m in t, '/ 생년월일', bool(b) and b in t)
 "
 
 # 5) 마스킹 이전 버전이 커밋 이력에 남아 있지 않은지
@@ -1407,7 +1408,7 @@ const {webkit,firefox}=require('playwright');
 색인을 원하면 해당 `Disallow` 두 줄을 지우면 됩니다.
 
 `robots.txt` 는 접근 제어가 아니라 **크롤러에게 하는 요청**입니다. URL 을 아는 사람은 언제나
-열 수 있고, 저장소를 비공개로 둬도 게시된 사이트는 공개입니다(0장 참고).
+열 수 있고, 게시된 사이트는 저장소 공개 여부와 무관하게 공개입니다(0장 참고).
 그러니 "안 보이겠지"에 기대지 말고 **올려도 괜찮은 것만 올리는 것**이 유일한 방어선입니다.
 
 ## 라이선스

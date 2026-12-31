@@ -765,6 +765,11 @@ svg{ width: 1em; height: 1em; }
 }
 .case-row:hover .case-arrow{ transform: translateX(4px); color: var(--accent); }
 
+/* 상세 페이지가 없는 행 (경력 · 재직) — <div> 로 두고 링크처럼 보이는 호버 반응을 끕니다 */
+.case-static:hover{ border-color: var(--border); }
+.case-static:hover .case-index{ color: var(--text-faint); transform: none; }
+.case-static:hover .case-body{ transform: none; }
+
 /* -----------------------------------------
    Awards — index entries with dot leaders
 ----------------------------------------- */

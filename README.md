@@ -285,7 +285,7 @@ docker run --rm -p 8080:80 changyeob-lee-portfolio
 
 ### 3-1. 기존 항목 내용 수정 (제목, 날짜, 설명 등)
 
-- **메인 페이지 요약**: `index.html`에서 `id`로 섹션을 찾습니다 (`#about`, `#skills`, `#experience`, `#projects`, `#awards`, `#publications`, `#education`, `#contact`).
+- **메인 페이지 요약**: `index.html`에서 `id`로 섹션을 찾습니다 (`#about`, `#career`, `#skills`, `#experience`, `#projects`, `#awards`, `#publications`, `#education`, `#contact`).
 - **상세 내용**: 해당 항목의 `experience/*.html`, `projects/*.html`, `awards/*.html` 파일을 직접 수정합니다.
 - 메인 페이지 요약과 상세 페이지 본문은 서로 다른 파일에 **중복 작성**되어 있으므로, 한쪽만 고치면 내용이 어긋납니다. 항목을 수정할 때는 항상 **①메인 페이지의 요약 행 ②해당 상세 페이지** 두 곳을 함께 확인하세요.
 
@@ -299,6 +299,7 @@ docker run --rm -p 8080:80 changyeob-lee-portfolio
 > | 자격 추가 | `cert-list` · `.tally` 자격 개수 · 교육 `.sec-meta` — **집계는 만료를 뺀 유효 자격만** |
 > | 부록 항목 추가 | 부록 페이지 · 메인의 `N건 더 보기` 문구 · 부록 페이지 `<title>`/`description` 의 개수 |
 > | 기술 행 변경 | `#skills` · `.sec-meta` `N개 영역` · **이력서 PDF 의 `기술 및 관심 분야`** |
+> | 경력(재직) 변경 | `#career` 행 · 경력 `.sec-meta` · **masthead `.mini-ledger`** · 소개 `summary-list` · 이력서·경력기술서·CV 의 경력 섹션 |
 
 ### 3-2. 정렬 규칙 (항목을 추가·수정할 때 반드시 확인)
 
@@ -349,7 +350,7 @@ for sec,sel in [('experience','case-date'),('projects','case-date'),('education'
 |---|---|
 | `index.html` 목록 순서 | `<a class="case-row">` 블록 위치 |
 | `index.html` `case-index` | 01, 02, 03 … 표시 번호 |
-| 상세 페이지 `doc-label` | `03.01`, `04.02` 처럼 `섹션.순번` (경험 03 · 프로젝트 04 · 수상 05 · 논문 06 · 교육 07) |
+| 상세 페이지 `doc-label` | `04.01`, `05.02` 처럼 `섹션.순번` (경험 04 · 프로젝트 05 · 수상 06 · 논문 07 · 교육 08) |
 | 상세 페이지 `detail-pager` | 이전/다음 `href`와 제목 (양방향) |
 
 수정 후 아래로 정합성을 확인할 수 있습니다.
@@ -358,7 +359,7 @@ for sec,sel in [('experience','case-date'),('projects','case-date'),('education'
 cd site && python3 -c "
 import re,os,glob
 s=open('index.html',encoding='utf-8').read()
-for folder,sec in [('experience','03'),('projects','04')]:
+for folder,sec in [('experience','04'),('projects','05')]:
     blk=re.search(r'id=\"%s\".*?</section>'%folder,s,re.S).group(0)
     rows=re.findall(r'href=\"%s/([^\"]+)\">.*?case-index\">(\d+)<'%folder,blk,re.S)
     for href,num in rows:
@@ -367,13 +368,17 @@ for folder,sec in [('experience','03'),('projects','04')]:
 "
 ```
 
+> **02 경력(`#career`)에는 상세 페이지가 없습니다.** 재직 사실과 입사 시점만 공개하므로 행을 `<a>` 가 아닌
+> `<div class="case-row case-static">` 로 두고 화살표를 뺍니다. `.case-static` 은 링크처럼 보이는 호버 반응을 끕니다.
+> 그래서 `doc-label` 번호는 경험 `04` 부터 시작합니다.
+
 ### 3-3. 새 항목(경험/프로젝트/수상) 추가하기
 
 예시로 "경험(Experience)"에 새 항목을 추가하는 절차입니다. 프로젝트·수상도 동일한 방식입니다.
 
 1. **상세 페이지 생성**: `experience/` 안의 기존 파일(예: `hspace.html`) 하나를 복사해 새 파일로 만듭니다. 파일명은 영문 소문자 slug로 짓습니다 (예: `new-role.html`).
 2. **내용 채우기**: `<title>`, `<meta name="description">`, `doc-label`(문서 번호), `doc-date`, `doc-tag`, `<h1>`, `doc-role`, `doc-body` 안의 설명·목록을 새 내용으로 바꿉니다.
-   - `doc-label`은 `섹션번호.항목번호` 형식입니다. 경험 `03.xx`, 프로젝트 `04.xx`, 수상 `05.xx`. **3-2의 정렬 규칙에 따라 들어갈 위치를 먼저 정하고**, 그 뒤 항목들의 번호를 한 자리씩 밀어야 합니다.
+   - `doc-label`은 `섹션번호.항목번호` 형식입니다. 경험 `04.xx`, 프로젝트 `05.xx`, 수상 `06.xx`. **3-2의 정렬 규칙에 따라 들어갈 위치를 먼저 정하고**, 그 뒤 항목들의 번호를 한 자리씩 밀어야 합니다.
 3. **페이저(이전/다음) 연결**: 새 항목의 앞뒤에 오는 항목의 `detail-pager`에서 `pager-prev`/`pager-next` `href`를 새 파일로 잇고, 새 파일의 페이저도 앞뒤 항목을 가리키도록 채웁니다. **한쪽만 연결하면 그 항목으로는 갈 수 있지만 되돌아오는 링크가 끊깁니다.**
 4. **메인 페이지에 요약 행 추가**: `index.html`의 `#experience` 섹션(`<ol class="case-log">`)에 같은 형식의 `<a class="case-row reveal">` 블록을 추가하고, `case-index`(01, 02…), `case-date`, `case-tag`, 제목, 한 줄 요약, `<a class="case-link" href="experience/new-role.html">자세히 보기</a>`를 채웁니다.
 5. **(선택) 관련 자료 연결**: 이 항목이 다른 프로젝트·수상·교육 이력과 실제로 연관이 있다면 아래 3-4를 참고해 `doc-related` 블록을 추가합니다.
@@ -778,7 +783,7 @@ print('증빙 이미지', len(glob.glob('assets/reports/awards/*.jpg')), '장 = 
 <section class="section" id="…">
   <div class="container section-grid">
     <div class="section-aside reveal">
-      <span class="sec-num">03</span>       <!-- 섹션 번호 (스크롤 시 고정) -->
+      <span class="sec-num">04</span>       <!-- 섹션 번호 (스크롤 시 고정) -->
       <span class="sec-meta">6건 · 2017–2026</span>  <!-- 실제 메타데이터 -->
     </div>
     <div class="section-main">
@@ -799,7 +804,7 @@ index 섹션은 여백주석이 **왼쪽**이지만, 상세 페이지는 **오�
 ```html
 <div class="doc-layout">
   <article class="doc">
-    <p class="doc-label">03.03 · Experience</p>
+    <p class="doc-label">04.03 · Experience</p>
     <div class="doc-meta-row"> … 날짜 · 태그 … </div>
     <h1>…</h1>
     <div class="doc-body"> … 본문 · .doc-figure … </div>
@@ -1104,9 +1109,9 @@ print(f'페이지 {len(pages)} / 깨진 링크 {len(bad)}', bad[:5])
 # ② index 순서 ↔ 상세 doc-label ↔ 페이저 체인
 s = open('index.html', encoding='utf-8').read()
 ok = True
-for sec, cls, num in [('experience','case-row','03'), ('projects','case-row','04'),
-                      ('awards','award-row','05'), ('publications','pub-item','06'),
-                      ('education','edu-item','07')]:
+for sec, cls, num in [('experience','case-row','04'), ('projects','case-row','05'),
+                      ('awards','award-row','06'), ('publications','pub-item','07'),
+                      ('education','edu-item','08')]:
     blk = re.search(r'id="' + sec + r'".*?</section>', s, re.S).group(0)
     order = re.findall(r'<a class="' + cls + r'[^"]*"[^>]*href="' + sec + r'/([^"]+)"', blk)
     for i, f in enumerate(order):
